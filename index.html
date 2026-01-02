@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolores Research</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300&display=swap" rel="stylesheet">
+
+    <style>
+        /* 1. COLORS & SETUP */
+        :root {
+            --bg-color: #0E1612; /* Deep Forest Green */
+            --text-glow: #FCD0A1; /* Campfire Gold */
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            font-family: 'Instrument Serif', serif;
+            overflow: hidden;
+        }
+
+        /* 2. BACKGROUND (The "Cinema Mode") */
+        .bg-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        /* The Blurred Fill (Ambiance) */
+        .bg-blur {
+            position: absolute;
+            width: 110%; height: 110%;
+            top: -5%; left: -5%;
+            /* REPLACE WITH YOUR IMAGE FILENAME */
+            background-image: url('your_image_file.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(50px) brightness(0.4);
+            transform: scale(1.1);
+        }
+
+        /* The Sharp Image (Focus) */
+        .bg-sharp {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            height: 90%;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            box-shadow: 0 0 120px rgba(0,0,0,0.6);
+            opacity: 0.85;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .bg-blur { display: none; }
+            .bg-sharp {
+                width: 100%; height: 100%;
+                object-fit: cover;
+                opacity: 0.5; /* Darker on mobile so text pops */
+            }
+        }
+
+        /* 3. TEXTURE OVERLAY */
+        .noise {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* 4. THE POEM CONTAINER */
+        .poem-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 85%;
+            max-width: 700px;
+            z-index: 10;
+        }
+
+        .line {
+            display: block;
+            color: var(--text-glow);
+            font-size: clamp(26px, 4.5vw, 48px); /* Responsive Typography */
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.4;
+            opacity: 0;
+            transform: translateY(30px);
+            text-shadow: 0 0 25px rgba(252, 208, 161, 0.4);
+            margin-bottom: 20px;
+            animation: breatheUp 2.5s ease-out forwards;
+        }
+
+        /* 5. THE PACING (The "Breath") */
+
+        /* "The hard work is over." */
+        .line:nth-child(1) { animation-delay: 1.0s; }
+
+        /* "The heavy lifting is done." */
+        .line:nth-child(2) { animation-delay: 3.5s; }
+
+        /* "All that remains..." (Longer pause for impact) */
+        .line:nth-child(3) {
+            animation-delay: 6.5s;
+            margin-bottom: 40px; /* Extra space before the final line */
+        }
+
+        /* "Come warm your hands..." */
+        .line:nth-child(4) {
+            animation-delay: 9.5s;
+            font-style: normal; /* Subtle contrast */
+        }
+
+        /* 6. BRAND FOOTER */
+        .footer {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-glow);
+            opacity: 0;
+            animation: fadeIn 3s ease-out forwards;
+            animation-delay: 11s;
+        }
+
+        /* ANIMATIONS */
+        @keyframes breatheUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            to { opacity: 0.6; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-container">
+        <div class="bg-blur"></div>
+        <img src="your_image_file.jpg" class="bg-sharp" alt="Dolores Research Campfire">
+    </div>
+
+    <div class="noise"></div>
+
+    <div class="poem-wrapper">
+        <span class="line">The hard work is over.</span>
+        <span class="line">The heavy lifting is done.</span>
+        <span class="line">All that remains is the art of being human.</span>
+        <span class="line">Come warm your hands by the new fire.</span>
+    </div>
+
+    <div class="footer">Dolores Research</div>
+
+</body>
+</html>
